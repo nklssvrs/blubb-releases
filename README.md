@@ -35,12 +35,37 @@ erscheint in der Karte ein Hinweis mit dem Knopf „Aktualisieren“.
 
 5. **Blubb in der Menüleiste anklicken** und unter „Modell“ Qwen starten.
 
+## Zuhören und Diktieren (optional)
+
+Ab Fassung 0.4.0 kann Blubb mitschreiben, was der Mac abspielt (Reiter „Notizen“ → „Zuhören“), und Sprache
+ins Schnellfenster schreiben (⌘< gedrückt halten und reden). Beides braucht die Spracherkennung Whisper auf dem
+Mac; alles andere läuft auch ohne.
+
+1. **whisper.cpp installieren:**
+
+   ```bash
+   brew install whisper.cpp
+   ```
+
+2. **Das Whisper-Modell laden** (1,6 GB). Es kommt von Hugging Face aus dem Repo
+   [ggerganov/whisper.cpp](https://huggingface.co/ggerganov/whisper.cpp) und muss im Ordner `~/llama-models/whisper` liegen:
+
+   ```bash
+   mkdir -p ~/llama-models/whisper && curl -L -C - --fail -o ~/llama-models/whisper/ggml-large-v3-turbo.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo.bin
+   ```
+
+Fehlt eines von beiden, sagt Blubb das beim ersten Versuch. Der Ton wird nie gespeichert und verlässt den Mac nicht.
+
 ## Freigaben, je nachdem, was du nutzt
 
-- **Schnellfenster** (⌥ Leertaste, liest markierten Text und setzt das Ergebnis ein): Systemeinstellungen →
+- **Schnellfenster** (⌘<, liest markierten Text und setzt das Ergebnis ein): Systemeinstellungen →
   Datenschutz & Sicherheit → Bedienungshilfen → Blubb einschalten.
 - **WhatsApp lesen:** braucht die WhatsApp-App für den Mac und Systemeinstellungen → Datenschutz & Sicherheit →
   Festplattenvollzugriff → Blubb einschalten. Blubb liest nur; senden oder löschen kann es nicht.
+- **Diktieren:** Beim ersten Mal fragt macOS, ob Blubb das Mikrofon nutzen darf. Später zu finden unter
+  Systemeinstellungen → Datenschutz & Sicherheit → Mikrofon.
+- **Zuhören:** Beim ersten Mal fragt macOS, ob Blubb den Systemton aufnehmen darf. Später zu finden unter
+  Systemeinstellungen → Datenschutz & Sicherheit → Bildschirm- & Systemaudioaufnahme → „Nur Systemaudioaufnahme“.
 
 ## Gut zu wissen
 
